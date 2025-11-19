@@ -10,7 +10,7 @@
       <bpmn:extensionElements>
         <zeebe:userTask />
         <zeebe:formDefinition formId="Form_Ingridients" />
-        <zeebe:assignmentDefinition assignee="" candidateGroups="purchasing_specialists" candidateUsers="" />
+        <zeebe:assignmentDefinition assignee="purchasing_specialist" candidateUsers="" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_16oni63</bpmn:incoming>
       <bpmn:outgoing>Flow_1e3il99</bpmn:outgoing>
@@ -34,7 +34,7 @@
     <bpmn:userTask id="Activity_1ck8eke" name="Регистрация партии ингредиентов">
       <bpmn:extensionElements>
         <zeebe:userTask />
-        <zeebe:assignmentDefinition candidateGroups="warehouse_managers" candidateUsers="" />
+        <zeebe:assignmentDefinition assignee="warehouse_manager" candidateUsers="" />
         <zeebe:formDefinition formId="Form_Ingridients_Registration" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_15wpifm</bpmn:incoming>
@@ -48,7 +48,7 @@
     <bpmn:userTask id="Activity_0rtahrg" name="Контроль качества партии">
       <bpmn:extensionElements>
         <zeebe:userTask />
-        <zeebe:assignmentDefinition assignee="" candidateGroups="quality_specialists" candidateUsers="" />
+        <zeebe:assignmentDefinition assignee="quality_specialist" candidateUsers="" />
         <zeebe:formDefinition formId="Form_Ingridients_Quality" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_0zz3noa</bpmn:incoming>
@@ -64,7 +64,7 @@
     <bpmn:userTask id="Activity_11qarmj" name="Планирование производственного цикла">
       <bpmn:extensionElements>
         <zeebe:userTask />
-        <zeebe:assignmentDefinition candidateGroups="technologists" candidateUsers="" />
+        <zeebe:assignmentDefinition assignee="technologist" candidateUsers="" />
         <zeebe:formDefinition formId="Form_Production_Cycle_Planning" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_1r1su55</bpmn:incoming>
@@ -79,7 +79,7 @@
     <bpmn:userTask id="Activity_1g90z2x" name="Подготовка цехов и ёмкостей">
       <bpmn:extensionElements>
         <zeebe:userTask />
-        <zeebe:assignmentDefinition candidateGroups="warehouse_managers" />
+        <zeebe:assignmentDefinition assignee="warehouse_manager" candidateGroups="" />
         <zeebe:formDefinition formId="Form_Can_Preparing" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_0uecggc</bpmn:incoming>
@@ -148,10 +148,9 @@
       </bpmn:parallelGateway>
       <bpmn:sequenceFlow id="Flow_1sxs0mv" sourceRef="Gateway_16zigr3" targetRef="Activity_1qfesy0" />
       <bpmn:sequenceFlow id="Flow_053m3td" sourceRef="Gateway_16zigr3" targetRef="Activity_1q5u1sp" />
-      <bpmn:sequenceFlow id="Flow_01db461" sourceRef="Activity_09f3mtc" targetRef="Gateway_072oxaf" />
       <bpmn:parallelGateway id="Gateway_072oxaf">
-        <bpmn:incoming>Flow_01db461</bpmn:incoming>
         <bpmn:incoming>Flow_14womay</bpmn:incoming>
+        <bpmn:incoming>Flow_01db461</bpmn:incoming>
         <bpmn:outgoing>Flow_1yow9i0</bpmn:outgoing>
       </bpmn:parallelGateway>
       <bpmn:sequenceFlow id="Flow_14womay" sourceRef="Activity_1q5u1sp" targetRef="Gateway_072oxaf" />
@@ -172,23 +171,15 @@
       <bpmn:userTask id="Activity_1qfesy0" name="Контроль качества">
         <bpmn:extensionElements>
           <zeebe:userTask />
-          <zeebe:assignmentDefinition candidateGroups="raw_material_operators" />
+          <zeebe:assignmentDefinition assignee="raw_material_operator" />
         </bpmn:extensionElements>
         <bpmn:incoming>Flow_1sxs0mv</bpmn:incoming>
         <bpmn:outgoing>Flow_0n3tfg6</bpmn:outgoing>
       </bpmn:userTask>
-      <bpmn:userTask id="Activity_09f3mtc" name="Санитарный осмотр">
-        <bpmn:extensionElements>
-          <zeebe:userTask />
-          <zeebe:assignmentDefinition candidateGroups="raw_material_operators" />
-        </bpmn:extensionElements>
-        <bpmn:incoming>Flow_0n3tfg6</bpmn:incoming>
-        <bpmn:outgoing>Flow_01db461</bpmn:outgoing>
-      </bpmn:userTask>
       <bpmn:userTask id="Activity_1q5u1sp" name="Взятие пробы на экспресс-тест качества">
         <bpmn:extensionElements>
           <zeebe:userTask />
-          <zeebe:assignmentDefinition candidateGroups="quality_specialists" />
+          <zeebe:assignmentDefinition assignee="quality_specialist" candidateGroups="" />
         </bpmn:extensionElements>
         <bpmn:incoming>Flow_053m3td</bpmn:incoming>
         <bpmn:outgoing>Flow_14womay</bpmn:outgoing>
@@ -205,6 +196,15 @@
         <bpmn:incoming>Flow_18wmp1m</bpmn:incoming>
         <bpmn:outgoing>Flow_0klhex1</bpmn:outgoing>
       </bpmn:task>
+      <bpmn:userTask id="Activity_09f3mtc" name="Санитарный осмотр">
+        <bpmn:extensionElements>
+          <zeebe:userTask />
+          <zeebe:assignmentDefinition assignee="raw_material_operator" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_0n3tfg6</bpmn:incoming>
+        <bpmn:outgoing>Flow_01db461</bpmn:outgoing>
+      </bpmn:userTask>
+      <bpmn:sequenceFlow id="Flow_01db461" sourceRef="Activity_09f3mtc" targetRef="Gateway_072oxaf" />
     </bpmn:subProcess>
     <bpmn:sequenceFlow id="Flow_1epeh49" sourceRef="Gateway_1tpe1go" targetRef="Activity_10ppp0v" />
     <bpmn:subProcess id="Activity_1i3iag7" name="Подготовка овощей">
@@ -271,7 +271,7 @@
       <bpmn:userTask id="Activity_0h1m6bk" name="Контроль качества">
         <bpmn:extensionElements>
           <zeebe:userTask />
-          <zeebe:assignmentDefinition candidateGroups="raw_material_operators" />
+          <zeebe:assignmentDefinition assignee="raw_material_operator" />
         </bpmn:extensionElements>
         <bpmn:incoming>Flow_0zuhp1d</bpmn:incoming>
         <bpmn:outgoing>Flow_0sb378o</bpmn:outgoing>
@@ -287,7 +287,7 @@
       <bpmn:userTask id="Activity_19spto9" name="Взятие пробы на экспресс-тест качества">
         <bpmn:extensionElements>
           <zeebe:userTask />
-          <zeebe:assignmentDefinition candidateGroups="quality_specialists" />
+          <zeebe:assignmentDefinition assignee="quality_specialist" />
         </bpmn:extensionElements>
         <bpmn:incoming>Flow_1ez0pk8</bpmn:incoming>
         <bpmn:outgoing>Flow_094zolh</bpmn:outgoing>
@@ -325,7 +325,7 @@
       <bpmn:userTask id="Activity_1kesbee" name="Фиксация в журнале подготовки тары">
         <bpmn:extensionElements>
           <zeebe:userTask />
-          <zeebe:assignmentDefinition candidateGroups="packing_area_operators" />
+          <zeebe:assignmentDefinition assignee="packing_area_operator" />
         </bpmn:extensionElements>
         <bpmn:incoming>Flow_1ekarwo</bpmn:incoming>
         <bpmn:outgoing>Flow_03cp0cj</bpmn:outgoing>
@@ -453,7 +453,7 @@
     <bpmn:userTask id="Activity_04nzfcf" name="Смешивание ингредиентов">
       <bpmn:extensionElements>
         <zeebe:userTask />
-        <zeebe:assignmentDefinition assignee="" candidateGroups="technologists" />
+        <zeebe:assignmentDefinition assignee="technologist" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_0sy1gng</bpmn:incoming>
       <bpmn:outgoing>Flow_1njjba2</bpmn:outgoing>
@@ -466,7 +466,7 @@
     <bpmn:userTask id="Activity_14dnosr" name="Герметичная укупорка банок">
       <bpmn:extensionElements>
         <zeebe:userTask />
-        <zeebe:assignmentDefinition candidateGroups="packing_area_operators" />
+        <zeebe:assignmentDefinition assignee="packing_area_operator" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_0s9wo4n</bpmn:incoming>
       <bpmn:outgoing>Flow_0sakeqr</bpmn:outgoing>
@@ -474,7 +474,7 @@
     <bpmn:userTask id="Activity_01vo4zp" name="Выборочный контроль герметичности">
       <bpmn:extensionElements>
         <zeebe:userTask />
-        <zeebe:assignmentDefinition candidateGroups="quality_specialists" />
+        <zeebe:assignmentDefinition assignee="quality_specialist" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_0sakeqr</bpmn:incoming>
       <bpmn:outgoing>Flow_0uo67bc</bpmn:outgoing>
@@ -482,7 +482,7 @@
     <bpmn:userTask id="Activity_0acluua" name="Обработка в автоклаве">
       <bpmn:extensionElements>
         <zeebe:userTask />
-        <zeebe:assignmentDefinition candidateGroups="packing_area_operators" />
+        <zeebe:assignmentDefinition assignee="packing_area_operator" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_1i477o1</bpmn:incoming>
       <bpmn:outgoing>Flow_10nhqxq</bpmn:outgoing>
@@ -493,7 +493,7 @@
     <bpmn:userTask id="Activity_10s90j9" name="Отбор образцов для анализа">
       <bpmn:extensionElements>
         <zeebe:userTask />
-        <zeebe:assignmentDefinition candidateGroups="quality_specialists" />
+        <zeebe:assignmentDefinition assignee="quality_specialist" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_17so6g2</bpmn:incoming>
       <bpmn:outgoing>Flow_0un7snp</bpmn:outgoing>
@@ -501,7 +501,7 @@
     <bpmn:userTask id="Activity_02qbltx" name="Нанесение этикеток и маркировки">
       <bpmn:extensionElements>
         <zeebe:userTask />
-        <zeebe:assignmentDefinition candidateGroups="packing_area_operators" />
+        <zeebe:assignmentDefinition assignee="packing_area_operator" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_12sxz5d</bpmn:incoming>
       <bpmn:outgoing>Flow_0ri8bn6</bpmn:outgoing>
@@ -518,7 +518,7 @@
     <bpmn:userTask id="Activity_0miw2mc" name="Подготовка помещения склада">
       <bpmn:extensionElements>
         <zeebe:userTask />
-        <zeebe:assignmentDefinition candidateGroups="warehouse_managers" />
+        <zeebe:assignmentDefinition assignee="warehouse_manager" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_0d26zg4</bpmn:incoming>
       <bpmn:outgoing>Flow_1ib69j4</bpmn:outgoing>
@@ -526,7 +526,7 @@
     <bpmn:userTask id="Activity_180h4bj" name="Упаковка продукции">
       <bpmn:extensionElements>
         <zeebe:userTask />
-        <zeebe:assignmentDefinition candidateGroups="warehouse_managers" />
+        <zeebe:assignmentDefinition assignee="warehouse_manager" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_0ri8bn6</bpmn:incoming>
       <bpmn:outgoing>Flow_1b9dw00</bpmn:outgoing>
@@ -534,7 +534,7 @@
     <bpmn:userTask id="Activity_018dcmk" name="Перемещение в зону карантина">
       <bpmn:extensionElements>
         <zeebe:userTask />
-        <zeebe:assignmentDefinition candidateGroups="warehouse_managers" />
+        <zeebe:assignmentDefinition assignee="warehouse_manager" candidateGroups="" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_061rdqv</bpmn:incoming>
       <bpmn:outgoing>Flow_1cot5up</bpmn:outgoing>
@@ -542,7 +542,7 @@
     <bpmn:userTask id="Activity_0g0ru1w" name="Получение сертификата соответствия">
       <bpmn:extensionElements>
         <zeebe:userTask />
-        <zeebe:assignmentDefinition candidateGroups="quality_specialists" />
+        <zeebe:assignmentDefinition assignee="quality_specialist" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_0panc7a</bpmn:incoming>
       <bpmn:outgoing>Flow_0poqa4p</bpmn:outgoing>
@@ -550,7 +550,7 @@
     <bpmn:userTask id="Activity_0bpn9hu" name="Формирование партий для отгрузки">
       <bpmn:extensionElements>
         <zeebe:userTask />
-        <zeebe:assignmentDefinition candidateGroups="warehouse_managers" />
+        <zeebe:assignmentDefinition assignee="warehouse_manager" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_0o3f4ji</bpmn:incoming>
       <bpmn:outgoing>Flow_1oofl43</bpmn:outgoing>
@@ -558,7 +558,7 @@
     <bpmn:userTask id="Activity_0p2epzq" name="Подготовка товарно-транспортных накладных">
       <bpmn:extensionElements>
         <zeebe:userTask />
-        <zeebe:assignmentDefinition candidateGroups="warehouse_managers" />
+        <zeebe:assignmentDefinition assignee="warehouse_manager" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_1e4rgu5</bpmn:incoming>
       <bpmn:outgoing>Flow_15u0nb8</bpmn:outgoing>
@@ -570,7 +570,7 @@
     <bpmn:userTask id="Activity_0lchlxw" name="Подготовка деклараций соответствия">
       <bpmn:extensionElements>
         <zeebe:userTask />
-        <zeebe:assignmentDefinition candidateGroups="warehouse_managers" />
+        <zeebe:assignmentDefinition assignee="warehouse_manager" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_12e2qnz</bpmn:incoming>
       <bpmn:outgoing>Flow_09vhnpx</bpmn:outgoing>
@@ -595,7 +595,7 @@
     <bpmn:userTask id="Activity_11fe86z" name="Контроль параметров процесса">
       <bpmn:extensionElements>
         <zeebe:userTask />
-        <zeebe:assignmentDefinition candidateGroups="technologists" />
+        <zeebe:assignmentDefinition assignee="technologist" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_0ukg7kk</bpmn:incoming>
       <bpmn:outgoing>Flow_0c8fmms</bpmn:outgoing>

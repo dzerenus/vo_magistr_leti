@@ -5,7 +5,7 @@
       <zeebe:versionTag value="" />
     </extensionElements>
     <decisionTable id="DecisionTable_16ujf02">
-      <input id="Input_1" label="Соответствие ветеринарным документам" biodi:width="192">
+      <input id="Input_1" label="Соответствие ветеринарным документам" biodi:width="232">
         <inputExpression id="InputExpression_1" typeRef="string">
           <text>ingredients_veterinary_comply</text>
         </inputExpression>
