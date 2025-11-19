@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:biodi="http://bpmn.io/schema/dmn/biodi/2.0" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" id="Diagram_DMN" name="Rules" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="5.40.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.8.0">
+  <decision id="is_production_allowed" name="Разрешено ли производство">
+    <extensionElements>
+      <zeebe:versionTag value="" />
+    </extensionElements>
+    <decisionTable id="DecisionTable_16ujf02">
+      <input id="Input_1" label="Соответствие ветеринарным документам" biodi:width="192">
+        <inputExpression id="InputExpression_1" typeRef="string">
+          <text>ingredients_veterinary_comply</text>
+        </inputExpression>
+      </input>
+      <input id="InputClause_0tlqjrt" label="Соответствие спецификациям">
+        <inputExpression id="LiteralExpression_1fm7o25" typeRef="string">
+          <text>ingredients_specification_comply</text>
+        </inputExpression>
+      </input>
+      <output id="Output_1" label="Можно ли произвести тушёнку из сырья" name="is_allowed" typeRef="boolean" biodi:width="192" />
+      <rule id="DecisionRule_1o53fv7">
+        <description></description>
+        <inputEntry id="UnaryTests_1aaro2q">
+          <text>"full"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_17cvydm">
+          <text>"full"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0fdbl1t">
+          <text>true</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_03y57l9">
+        <inputEntry id="UnaryTests_0bfqa19">
+          <text>"full"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1d73mwb">
+          <text>"partial"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1mde8dh">
+          <text>true</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0c5x2s7">
+        <inputEntry id="UnaryTests_1hyj3nu">
+          <text>"full"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1xn5gmm">
+          <text>"none"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_18b4o3n">
+          <text>false</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_08ucgrj">
+        <inputEntry id="UnaryTests_1b3omu0">
+          <text>"partial"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0qehgyn">
+          <text>"full"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_158xtzq">
+          <text>false</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0zko784">
+        <inputEntry id="UnaryTests_0dc7dod">
+          <text>"partial"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0gpoq19">
+          <text>"partial"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_04bk5le">
+          <text>false</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1p54aq2">
+        <inputEntry id="UnaryTests_0xhhogj">
+          <text>"partial"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1mgb4l2">
+          <text>"none"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_19km7gz">
+          <text>false</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_19krx8f">
+        <inputEntry id="UnaryTests_0vuwk9u">
+          <text>"none"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_15ti7jp">
+          <text>"full"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_041skr6">
+          <text>false</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_057yhez">
+        <inputEntry id="UnaryTests_03wy7wd">
+          <text>"none"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0exsurq">
+          <text>"partial"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1thw2g4">
+          <text>false</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0494vs1">
+        <inputEntry id="UnaryTests_16akihv">
+          <text>"none"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0jru3hc">
+          <text>"none"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1ssm8o6">
+          <text>false</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram>
+      <dmndi:DMNShape dmnElementRef="is_production_allowed">
+        <dc:Bounds height="80" width="180" x="160" y="100" />
+      </dmndi:DMNShape>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>

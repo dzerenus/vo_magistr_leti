@@ -1,0 +1,25 @@
+{
+  "components": [
+    {
+      "label": "Номер партии товара",
+      "type": "number",
+      "layout": {
+        "row": "Row_0hlme0p",
+        "columns": null
+      },
+      "id": "Field_1ad8guv",
+      "key": "number_d9d45g",
+      "increment": "1",
+      "defaultValue": 1
+    }
+  ],
+  "type": "default",
+  "id": "Form_Ingridients_Registration",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.8.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.40.0"
+  },
+  "schemaVersion": 19
+}

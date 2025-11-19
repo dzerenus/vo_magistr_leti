@@ -1,0 +1,65 @@
+{
+  "components": [
+    {
+      "label": "Соответствие ингредиентов ветеринарным требованиям ",
+      "values": [
+        {
+          "label": "Полное",
+          "value": "full"
+        },
+        {
+          "label": "Частичное",
+          "value": "partial"
+        },
+        {
+          "label": "Нет",
+          "value": "none"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_0xihxdl",
+        "columns": null
+      },
+      "id": "Field_01ch2ws",
+      "key": "ingredients_veterinary_comply",
+      "description": "Все значения кроме полного соответствия приведут к отказу от производства",
+      "defaultValue": "full"
+    },
+    {
+      "label": "Соответствие ингредиентов спецификациям",
+      "values": [
+        {
+          "label": "Полное",
+          "value": "full"
+        },
+        {
+          "label": "Частичное",
+          "value": "partial"
+        },
+        {
+          "label": "Нет",
+          "value": "none"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_1lqk7sn",
+        "columns": null
+      },
+      "id": "Field_1q0kg4b",
+      "key": "ingredients_specification_comply",
+      "description": "Все значения кроме полного и частичного соответствия приведут к отказу от производства",
+      "defaultValue": "full"
+    }
+  ],
+  "type": "default",
+  "id": "Form_Ingridients",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.8.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.40.0"
+  },
+  "schemaVersion": 19
+}

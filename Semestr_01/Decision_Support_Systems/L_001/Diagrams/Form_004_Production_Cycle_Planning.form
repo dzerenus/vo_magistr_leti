@@ -1,0 +1,24 @@
+{
+  "components": [
+    {
+      "label": "Количество бригад",
+      "type": "number",
+      "layout": {
+        "row": "Row_0g17mgf",
+        "columns": null
+      },
+      "id": "Field_11p10ua",
+      "key": "brigade_count",
+      "defaultValue": 1
+    }
+  ],
+  "type": "default",
+  "id": "Form_Production_Cycle_Planning",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.8.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.40.0"
+  },
+  "schemaVersion": 19
+}

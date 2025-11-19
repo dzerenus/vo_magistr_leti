@@ -1,0 +1,58 @@
+{
+  "components": [
+    {
+      "label": "Мясо качественное",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_0m2orpc",
+        "columns": null
+      },
+      "id": "Field_0c797i6",
+      "key": "ingredient_meat_is_good",
+      "disabled": false,
+      "defaultValue": true
+    },
+    {
+      "label": "Жир качественный",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_1yub22i",
+        "columns": null
+      },
+      "id": "Field_0qgdgts",
+      "key": "ingredient_lard_is_good",
+      "defaultValue": true
+    },
+    {
+      "label": "Овощи качественные",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_0me7sno",
+        "columns": null
+      },
+      "id": "Field_1y16s50",
+      "key": "ingredient_vegetables_is_good",
+      "defaultValue": true
+    },
+    {
+      "label": "Специи качественные",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_13ezkyv",
+        "columns": null
+      },
+      "id": "Field_15yd70e",
+      "key": "ingredient_spices_is_good",
+      "defaultValue": true
+    }
+  ],
+  "type": "default",
+  "id": "Form_Ingridients_Quality",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.8.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.40.0"
+  },
+  "schemaVersion": 19
+}
